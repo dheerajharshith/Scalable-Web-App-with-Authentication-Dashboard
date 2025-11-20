@@ -1,0 +1,38 @@
+﻿/* Plain global CSS for now — no Tailwind directives, no PostCSS-only at-rules.
+   This avoids the PostCSS/Tailwind loader problem and lets the app run. */
+
+/* Light theme defaults */
+:root {
+  --bg: #ffffff;
+  --fg: #111827;
+  --muted: #6b7280;
+  --radius: 8px;
+  --container: 720px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Basic reset / layout */
+* { box-sizing: border-box; }
+html, body, #__next { height: 100%; margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+main { max-width: var(--container); margin: 48px auto; padding: 16px; }
+
+/* Simple utility styles used by our pages */
+input[type="text"], input[type="email"], input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 14px;
+}
+button {
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: none;
+}
+.btn-primary { background: #2563eb; color: white; }
+.btn-green { background: #16a34a; color: white; }
+.btn-danger { background: #dc2626; color: white; }
+
+/* Small text classes for messages */
+.msg { margin-top: 12px; color: var(--muted); font-size: 13px; }

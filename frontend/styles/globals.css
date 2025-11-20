@@ -1,0 +1,34 @@
+﻿/* Tailwind entry (correct directives) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS custom properties (light theme defaults) */
+:root {
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+}
+
+/* Optional theme helper class so you can also toggle dark mode via a "dark" class */
+.theme-dark {
+  --color-background: #0a0a0a;
+  --color-foreground: #ededed;
+}
+
+/* Respect user's OS-level preference */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #0a0a0a;
+    --color-foreground: #ededed;
+  }
+}
+
+/* Basic global styling using the variables */
+html, body, #__next {
+  height: 100%;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
